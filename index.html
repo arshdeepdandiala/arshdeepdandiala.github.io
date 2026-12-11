@@ -82,7 +82,7 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 <h2 style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.01em">Problems I've solved</h2>
 <a href="https://github.com/arshdeepdandiala" style="font-size: 16px; font-weight: 600; text-decoration: none">All repositories →</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px">
 <article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">FORECASTING · INVENTORY</span>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Demand forecasting engine</h3>
@@ -97,6 +97,21 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 </div>
 <span style="font-size: 13px; color: #475569">LightGBM · exponential smoothing (from scratch) · AutoETS · TSB · Python · 73 tests</span>
 <a href="https://github.com/arshdeepdandiala/demand-forecast-replenishment" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none">View code →</a>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">INVENTORY · MULTI-ECHELON</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Inventory optimization library</h3>
+<div style="display: flex; gap: 12px">
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">−38%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">inventory<br>$136K → $85K</span></div>
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">94.7%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">fill rate<br>up from 91.9%</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #334155">
+<p style="margin: 0"><b style="color: #0E1726">Problem</b> — how much stock should a DC and four stores hold to hit a fill target, and where should it sit? A days-of-cover rule puts a buffer everywhere.</p>
+<p style="margin: 0"><b style="color: #0E1726">Approach</b> — a tested library that reads demand quantiles from my forecasting engine, sets (R, S) levels, places safety stock with a guaranteed-service model and tunes it by simulation.</p>
+<p style="margin: 0"><b style="color: #0E1726">Result</b> — on a held-out year of Walmart data, 38% less inventory and 19% lower holding cost than days-of-cover, while serving customers better.</p>
+</div>
+<span style="font-size: 13px; color: #475569">Guaranteed-service MEIO · (R, S) policies · simulation-optimization · NumPy · SciPy · CI</span>
+<a href="https://github.com/arshdeepdandiala/inventory-optimization" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none">View code →</a>
 </article>
 
 <article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
@@ -155,11 +170,11 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 
 <section id="toolkit" style="max-width: 1180px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 28px">
 <h2 style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.01em">Toolkit</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">FORECASTING</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">LightGBM (global model) · Exponential smoothing, SES to Holt-Winters, built from scratch · AutoETS · TSB for intermittent demand · Seasonal naive and moving-average baselines · Quantile forecasts · Rolling-origin backtesting · WAPE, pinball loss, forecast value added</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">INVENTORY &amp; OPTIMIZATION</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">MILP: quantity discounts, big-M and facility-location formulations · Supplier selection and lot sizing · Rolling-horizon re-planning · Sensitivity analysis · Safety stock from forecast error · Service-level optimization (convex, KKT) · Hidden stock-out detection · Inventory simulation · Heuristics and metaheuristics</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">INVENTORY &amp; OPTIMIZATION</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">MILP: quantity discounts, big-M and facility-location formulations · Supplier selection and lot sizing · Multi-echelon safety stock (guaranteed-service) · (R, S) policies · Simulation-optimization · Rolling-horizon re-planning · Sensitivity analysis · Safety stock from forecast error · Service-level optimization (convex, KKT) · Hidden stock-out detection · Inventory simulation · Heuristics and metaheuristics</p></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">SUPPLY CHAIN</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">Strategic sourcing · Procure-to-pay · MRP · Master scheduling · Demand and supply planning · Requirements, UAT and training</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">TOOLS &amp; SYSTEMS</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">Python: Pyomo, HiGHS, pandas, SciPy, statsforecast, LightGBM · pytest and GitHub Actions CI · SQL · Power BI · Acumatica · Epicor Kinetic · Dynamics 365 F&amp;O</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">TOOLS &amp; SYSTEMS</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">Python: Pyomo, HiGHS, pandas, NumPy, SciPy, statsforecast, LightGBM · pytest and GitHub Actions CI · SQL · Power BI · Acumatica · Epicor Kinetic · Dynamics 365 F&amp;O</p></div>
 </div>
 <p style="margin: 0; font-size: 15px; color: #475569">ISCEA Certified Forecaster &amp; Demand Planner · Acumatica Business Consultant · Salesforce Administrator</p>
 </section>
@@ -169,7 +184,7 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 <h2 style="margin: 0; font-size: 48px; line-height: 1.08; font-weight: 700; max-width: 780px; letter-spacing: -0.01em">Have a supply chain decision worth modelling?</h2>
 <p style="margin: 0; font-size: 18px; color: #CBD5E1">Open to supply chain solution consulting and operations research roles — Ottawa, Montreal or remote in Canada.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
-<a href="mailto:arshdeepdandiala@gmail.com" style="background: #F5B547; color: #0E1726; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">arshdeepdandiala@gmail.com</a>
+<a href="mailto:arshdeepdandiala@gmail.com" style="background: #F5B547; color: #0E1726; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">Email me</a>
 <a href="https://www.linkedin.com/in/arshdeepdandial" style="border: 1px solid #475569; color: #FFFFFF; text-decoration: none; padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">LinkedIn</a>
 <a href="https://github.com/arshdeepdandiala" style="border: 1px solid #475569; color: #FFFFFF; text-decoration: none; padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">GitHub</a>
 <a href="mailto:arshdeepdandiala@gmail.com?subject=Resume%20request" style="border: 1px solid #475569; color: #FFFFFF; text-decoration: none; padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">Request my resume</a>
