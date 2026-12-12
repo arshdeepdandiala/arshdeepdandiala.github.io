@@ -43,17 +43,16 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 </div>
 </div>
 <div style="flex: 1 1 360px; max-width: 440px; background: #111C2E; border: 1px solid #2A3A55; border-radius: 14px; overflow: hidden; font-family: 'JetBrains Mono', monospace">
-<div style="display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid #2A3A55; font-size: 12px; color: #94A3B8"><span>supplier_allocation.py</span><span>Pyomo · HiGHS</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid #2A3A55; font-size: 12px; color: #94A3B8"><span>supplier_contracts.py</span><span>Pyomo · HiGHS</span></div>
 <div style="padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.5; color: #E2E8F0">
-<span style="color: #94A3B8"># what to buy, from whom, at which price break</span>
-<span><span style="color: #F5B547">minimize</span> Σ pₛₖ·xₛₖ + Σ fₛ·yₛ</span>
-<span style="color: #94A3B8; padding-top: 4px"># subject to</span>
-<span>Σₛ xₛ ≥ d <span style="color: #94A3B8">  meet demand</span></span>
-<span>Σₖ zₛₖ ≤ 1 <span style="color: #94A3B8">  one discount tier</span></span>
-<span>MOQ·yₛ ≤ xₛ ≤ capₛ·yₛ</span>
-<span>Σ qₛxₛ ≤ q̄·Σ xₛ <span style="color: #94A3B8">  quality target</span></span>
-<span>xₛ ≤ 0.6·Σ xₛ <span style="color: #94A3B8">  share cap</span></span>
-<span style="color: #4ADE80; padding-top: 4px">✓ optimal · −6.4% vs buyer rules</span>
+<span style="color: #94A3B8"># sign contracts now, react once demand is known</span>
+<span><span style="color: #F5B547">maximize</span> E[profit] − λ·CVaR₉₅(loss)</span>
+<span style="color: #94A3B8; padding-top: 4px"># stage 1: before the quarter</span>
+<span>contracts xᵢⱼ, supplier picks yᵢ</span>
+<span style="color: #94A3B8; padding-top: 4px"># stage 2: in each scenario ω</span>
+<span>spot buys, overstock, disruptions</span>
+<span>ω ∈ 200 demand × supply scenarios</span>
+<span style="color: #4ADE80; padding-top: 4px">✓ +8% profit vs buyer rules</span>
 </div>
 </div>
 </section>
@@ -115,18 +114,18 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 </article>
 
 <article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">MILP · PROCUREMENT</span>
-<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Supplier selection and order allocation</h3>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">STOCHASTIC MILP · PROCUREMENT</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Risk-aware supplier contracts</h3>
 <div style="display: flex; gap: 12px">
-<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">−6.4%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">purchasing cost<br>$45K saved</span></div>
-<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">0.4%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">cost of a 60%<br>single-supplier cap</span></div>
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">+8%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">profit per quarter<br>$8.0K more</span></div>
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">92.7%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">fill rate<br>up from 92.4%</span></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #334155">
-<p style="margin: 0"><b style="color: #0E1726">Problem</b> — buyers split orders by hand across suppliers with price breaks, capacity, minimum orders, quality targets and diversification rules.</p>
-<p style="margin: 0"><b style="color: #0E1726">Approach</b> — a mixed-integer program covering all of those rules, scored against two baseline buyer policies with one shared evaluator.</p>
-<p style="margin: 0"><b style="color: #0E1726">Result</b> — beats a rule-following buyer by blending a cheap supplier with high-quality ones and landing orders on discount breaks, while meeting every constraint.</p>
+<p style="margin: 0"><b style="color: #0E1726">Problem</b> — sign quarterly supplier contracts for 30 Walmart food items when demand is uncertain and suppliers sometimes fail to deliver.</p>
+<p style="margin: 0"><b style="color: #0E1726">Approach</b> — a two-stage stochastic MILP with CVaR, using demand scenarios from my forecasting engine and lead-time cost from my inventory library, scored on 10,000 out-of-sample quarters.</p>
+<p style="margin: 0"><b style="color: #0E1726">Result</b> — more profit than a rule-following buyer at a higher fill rate. It also showed that “always dual-source” makes bad quarters worse, while managing tail risk with CVaR makes them better.</p>
 </div>
-<span style="font-size: 13px; color: #475569">Pyomo · HiGHS · sensitivity analysis · 23 tests · CI</span>
+<span style="font-size: 13px; color: #475569">Pyomo · HiGHS · two-stage stochastic programming · CVaR · sample average approximation · 60 tests · CI</span>
 <a href="https://github.com/arshdeepdandiala/supplier-allocation-milp" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none">View code →</a>
 </article>
 <article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
@@ -172,7 +171,7 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 <h2 style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.01em">Toolkit</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">FORECASTING</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">LightGBM (global model) · Exponential smoothing, SES to Holt-Winters, built from scratch · AutoETS · TSB for intermittent demand · Seasonal naive and moving-average baselines · Quantile forecasts · Rolling-origin backtesting · WAPE, pinball loss, forecast value added</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">INVENTORY &amp; OPTIMIZATION</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">MILP: quantity discounts, big-M and facility-location formulations · Supplier selection and lot sizing · Multi-echelon safety stock (guaranteed-service) · (R, S) policies · Simulation-optimization · Rolling-horizon re-planning · Sensitivity analysis · Safety stock from forecast error · Service-level optimization (convex, KKT) · Hidden stock-out detection · Inventory simulation · Heuristics and metaheuristics</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">INVENTORY &amp; OPTIMIZATION</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">MILP: quantity discounts, big-M and facility-location formulations · Two-stage stochastic programming · CVaR risk measures · Sample average approximation · Supplier contracts and lot sizing · Multi-echelon safety stock (guaranteed-service) · (R, S) policies · Simulation-optimization · Rolling-horizon re-planning · Sensitivity analysis · Safety stock from forecast error · Service-level optimization (convex, KKT) · Hidden stock-out detection · Inventory simulation · Heuristics and metaheuristics</p></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">SUPPLY CHAIN</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">Strategic sourcing · Procure-to-pay · MRP · Master scheduling · Demand and supply planning · Requirements, UAT and training</p></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">TOOLS &amp; SYSTEMS</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">Python: Pyomo, HiGHS, pandas, NumPy, SciPy, statsforecast, LightGBM · pytest and GitHub Actions CI · SQL · Power BI · Acumatica · Epicor Kinetic · Dynamics 365 F&amp;O</p></div>
 </div>
