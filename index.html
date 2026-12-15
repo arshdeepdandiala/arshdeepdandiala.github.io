@@ -21,15 +21,78 @@ body{margin:0;background:#F7F7F4}
 a{color:#B45309}a:hover{color:#7C2D12}
 h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 </style>
-<style>html{scroll-behavior:smooth}</style>
+<style>html{scroll-behavior:smooth}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{overflow-x:clip}
+html{scroll-padding-top:16px}
+.lab{font-family:'JetBrains Mono',monospace;font-size:12px;color:#92400E;letter-spacing:.02em}
+.lab.amber{color:#F5B547}
+.sec{max-width:1180px;margin:0 auto;padding:72px 32px 24px;display:flex;flex-direction:column;gap:28px}
+.sec h2{margin:0;font-size:40px;font-weight:700;letter-spacing:-.01em}
+.sec .sub{margin:0;font-size:17px;line-height:1.6;color:#475569;max-width:700px}
+#cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.cs{background:#fff;border:1px solid #E2E2DC;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px;color:#0E1726;text-decoration:none;transition:border-color .15s,transform .15s}
+.cs:hover,.cs:focus-visible{border-color:#0E1726;color:#0E1726;transform:translateY(-2px)}
+.cs:focus-visible{outline:3px solid #F5B547;outline-offset:2px}
+.cs h3{margin:0;font-size:22px;line-height:1.25;font-weight:600}
+.cs p{margin:0;font-size:15px;line-height:1.55;color:#334155}
+.kv{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;background:#F7F7F4;border-radius:10px;padding:10px 12px}
+.kv span{color:#475569}.kv b{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;color:#334155;border:1px solid #E2E2DC;border-radius:999px;padding:3px 10px}
+.go{margin-top:auto;font-size:15px;font-weight:600;color:#B45309}
+.mh{font-size:22px;font-weight:600;margin:20px 0 0}
+#more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;align-items:start}
+.more{background:#fff;border:1px solid #E2E2DC;border-radius:12px;padding:18px 20px}
+.more summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:6px}
+.more summary::-webkit-details-marker{display:none}
+.more summary:focus-visible{outline:3px solid #F5B547;outline-offset:4px;border-radius:6px}
+.mt{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;line-height:1.3}
+.mx{font-size:14px;color:#475569;line-height:1.5}
+.mx::after{content:' Show more';color:#B45309;font-weight:600}
+.more[open] .mx::after{content:' Show less'}
+.more ul{margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.55;color:#334155;display:flex;flex-direction:column;gap:6px}
+#case{font-family:Inter,system-ui,sans-serif;color:#0E1726;background:#F7F7F4;min-height:100vh}
+.band{background:#0E1726;color:#F1F5F9;background-image:linear-gradient(#1B263A 1px,transparent 1px),linear-gradient(90deg,#1B263A 1px,transparent 1px);background-size:40px 40px}
+.wrap{max-width:900px;margin:0 auto;padding:40px 24px 56px;display:flex;flex-direction:column;gap:18px}
+.back{color:#CBD5E1;text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+.back:hover{color:#fff}
+#case h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.08;font-weight:700;color:#fff;letter-spacing:-.01em}
+.lead{margin:0;font-size:18px;line-height:1.6;color:#CBD5E1}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;padding-top:6px}
+.facts div{background:#111C2E;border:1px solid #2A3A55;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.facts span{font-size:13px;color:#94A3B8}.facts b{font-size:15px;font-weight:600;color:#fff;line-height:1.35}
+.body{padding-top:40px;gap:12px}
+.body h2{margin:22px 0 0;font-size:26px;font-weight:600}
+.body p,.body li{font-size:17px;line-height:1.65;color:#334155}
+.body p{margin:0}.body ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.imp li::marker{color:#B45309}
+.caps{font-size:15px!important;color:#475569!important}
+.diagram{background:#fff;border:1px solid #E2E2DC;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.flow{display:flex;flex-direction:column;gap:8px}
+.fn{font-family:'JetBrains Mono',monospace;font-size:12px;color:#92400E}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.st{background:#F7F7F4;border:1px solid #E2E2DC;border-radius:8px;padding:9px 12px;font-size:14px;font-weight:600}
+.st.last{background:#0E1726;color:#fff;border-color:#0E1726}
+.ar{color:#B45309;font-weight:700}
+.dn{font-size:14px!important;color:#475569!important;border-top:1px solid #E2E2DC;padding-top:12px}
+.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:36px;padding-top:24px;border-top:1px solid #E2E2DC}
+.pn a{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #E2E2DC;border-radius:12px;padding:16px 18px;text-decoration:none;color:#0E1726;font-weight:600;line-height:1.35}
+.pn a span{font-size:13px;font-weight:500;color:#475569}.pn .nx{text-align:right}
+.pn a:hover{border-color:#0E1726}
+@media(max-width:600px){.sec{padding:56px 20px 16px}.sec h2{font-size:32px}h1{font-size:40px!important}.pn .nx{text-align:left}}
+@media(prefers-reduced-motion:reduce){.cs{transition:none}}
+</style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0E1726; background: #F7F7F4; width: 100%">
+<div id="home" style="font-family: Inter, system-ui, sans-serif; color: #0E1726; background: #F7F7F4; width: 100%">
 
 <div style="background: #0E1726; color: #F1F5F9; background-image: linear-gradient(#1B263A 1px, transparent 1px), linear-gradient(90deg, #1B263A 1px, transparent 1px); background-size: 40px 40px">
 <nav style="max-width: 1180px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #FFFFFF; text-decoration: none">Arshdeep Singh</a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a href="#case-studies" style="color: #CBD5E1; text-decoration: none">Case studies</a>
 <a href="#work" style="color: #CBD5E1; text-decoration: none">Projects</a>
 <a href="#experience" style="color: #CBD5E1; text-decoration: none">Experience</a>
 <a href="#toolkit" style="color: #CBD5E1; text-decoration: none">Toolkit</a>
@@ -43,7 +106,7 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 <h1 style="margin: 0; font-size: 58px; line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; color: #FFFFFF">I turn supply chain decisions into models — and get them running in real planning systems.</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #CBD5E1; max-width: 620px">8+ years in procurement, planning and ERP, with an MEng in Operations Research. I find the trade-off, model it, and put the logic where planners use it.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
-<a href="#work" style="background: #F5B547; color: #0E1726; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">See the results</a>
+<a href="#case-studies" style="background: #F5B547; color: #0E1726; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">See my work</a>
 <a href="mailto:arshdeepdandiala@gmail.com?subject=Resume%20request" style="border: 1px solid #475569; color: #FFFFFF; text-decoration: none; padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">Request my resume</a>
 <a href="https://github.com/arshdeepdandiala" style="border: 1px solid #475569; color: #FFFFFF; text-decoration: none; padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">GitHub</a>
 </div>
@@ -82,9 +145,17 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 </div>
 </section>
 
+<section id="case-studies" class="sec">
+<h2>Case studies</h2>
+<p class="sub">ERP rollouts, planning integration and warehouse work, delivered inside real companies. Company names are left out.</p>
+<div id="cs-grid"></div>
+<h3 class="mh">More projects</h3>
+<div id="more-grid"></div>
+</section>
+
 <section id="work" style="max-width: 1180px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
-<h2 style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.01em">Problems I've solved</h2>
+<h2 style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.01em">Coding projects</h2>
 <a href="https://github.com/arshdeepdandiala" style="font-size: 16px; font-weight: 600; text-decoration: none">All repositories →</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px">
@@ -165,6 +236,10 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Axis Lighting</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #475569">Business Analyst · Supply Chain Planner</span></div>
 <p style="flex: 999 1 320px; min-width: 0; margin: 0; font-size: 16px; line-height: 1.6; color: #334155">Took a systems view of procurement and planning and started new improvement projects, from forecast-based budgeting to ERP modernization.</p>
 </div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 24px 0; border-top: 1px solid #E2E2DC">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">GoodFood</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #475569">Inventory Control Specialist</span></div>
+<p style="flex: 999 1 320px; min-width: 0; margin: 0; font-size: 16px; line-height: 1.6; color: #334155">Oversaw a Dynamics 365 rollout across three sites and set up slotting and replenishment for fast grocery fulfilment.</p>
+</div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 24px 0 0; border-top: 1px solid #E2E2DC">
 <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Concordia University</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #475569">MEng, Industrial Engineering</span></div>
 <p style="flex: 999 1 320px; min-width: 0; margin: 0; font-size: 16px; line-height: 1.6; color: #334155">Specialized in Operations Research.</p>
@@ -199,5 +274,91 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 </section>
 
 </div>
+<div id="case" hidden></div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CS=[
+{id:'erp-rollout',label:'MEAL-KIT E-COMMERCE · ERP ROLLOUT',title:'Taking three warehouses live on a new ERP',
+card:'Took two distribution sites and a fulfilment site onto Dynamics 365, from process design through go-live and hypercare.',
+tags:['Dynamics 365 F&O','WMS','Training','Hypercare'],
+facts:[['Company','Meal-kit and grocery e-commerce'],['System','Dynamics 365 Finance and Operations'],['Scope','2 distribution sites, 1 fulfilment site'],['Role','Implementation lead']],
+lead:'I oversaw the full-cycle implementation of Dynamics 365 across two distribution sites and one fulfilment site, from process design and configuration through go-live and hypercare, and led the training that brought supervisors and a large frontline workforce onto the new system.',
+flows:[{name:'Delivery',steps:['Process design','Configuration','Training','Go-live','Hypercare']}],
+challenge:'A fast-growing e-commerce operation needed one ERP to run inbound, purchasing, warehousing and outbound across several sites. Daily delivery commitments left little room for disruption: the new system had to match how each department actually worked, the workforce had to be productive on handheld devices from the first day, and issues after go-live had to be resolved quickly enough to protect customer orders.',
+approach:['Defined the process flows with department representatives and configured D365 to support them.','Served as solution architect for inbound and purchasing operations during the implementation and go-live.','Led the ERP training programme for supervisors and end users, including hands-on training on Zebra handheld devices as part of the warehouse management system rollout.','Led the support team through go-live and hypercare, then maintained configurations so operations ran smoothly.','Assessed system updates against business requirements and rolled them out on schedule.'],
+role:'Implementation lead for the sites I oversaw and solution architect for inbound and purchasing, working across operations, purchasing and IT.',
+impact:['Brought two distribution sites and one fulfilment site onto a single ERP.','Prepared supervisors and a large frontline workforce to operate the new system and handheld devices from go-live.','Kept operations stable through go-live and hypercare, with a support model in place to resolve issues quickly.'],
+caps:'Dynamics 365 Finance and Operations · WMS · Zebra mobile devices · Solution architecture · Go-live and hypercare · Training and change management'},
+{id:'paint-shop',label:'LIGHTING MANUFACTURER · PRODUCTION PLANNING',title:'Integrating outsourced finishing into one end-to-end plan',
+card:'Built an external paint shop into Epicor so subcontract work, the master schedule and raw material buying ran off one plan.',
+tags:['Epicor','MRP','Master scheduling','APS'],
+facts:[['Company','Mid-size lighting manufacturer'],['System','Epicor ERP'],['Area','Production planning and procurement'],['Role','Supply chain planner, ERP lead']],
+lead:'I embedded an external paint shop into the ERP planning process so that subcontracted work, the master schedule and raw material purchasing operated from a single plan, reducing material shortages and improving on-time delivery of customer projects.',
+flows:[{name:'One plan',steps:['Make-to-order job','Pickup job','External paint shop','Shipment back','Assembly and ship']}],
+note:'Raw material arrives for the date the job leaves for painting, not the original MRP date.',
+challenge:'The business builds high-mix, low-volume products, largely made to order. When painting moved to an external supplier, that step sat outside the system of record. Subcontract pickups and returns were coordinated manually, and purchasing planned raw material against dates that ignored the outsourced lead time. The result was avoidable shortages, jobs waiting at the shop floor or at the supplier, and ship dates that project managers could not commit to with confidence.',
+approach:['Modelled the outsourced painting operation in Epicor so that make-to-order jobs generated the subcontract work automatically.','Introduced dedicated pickup and shipment jobs for the paint shop, scheduled in step with production.','Re-aligned raw material purchasing to the subcontract schedule, so material arrived in time for the job to leave for finishing rather than for the original MRP date.','Brought production planning, master scheduling and procurement onto the same dates and planning logic, with painted parts also scheduled in the advanced planning and scheduling (APS) system.'],
+role:'Supply chain planner and ERP subject-matter expert. I designed and configured the process in the ERP, aligned the planning, scheduling and purchasing teams on the new way of working, and supported project managers in committing delivery dates.',
+impact:['Reduced material shortages on outsourced jobs.','Improved on-time delivery for customer projects that included external finishing.','Gave project managers ship dates that already accounted for the outsourced step, replacing manual coordination with a system-driven plan.'],
+caps:'Epicor (job management, subcontract operations, MRP, master scheduling) · Make-to-order planning · Cross-functional process design'},
+{id:'slotting',label:'MEAL-KIT E-COMMERCE · WAREHOUSE',title:'Data-driven slotting and replenishment for fast fulfilment',
+card:'Gave every new SKU a pick location and replenishment trigger sized to its projected order volume.',
+tags:['D365 warehouse','Slotting','Replenishment','KPIs'],
+facts:[['Company','Meal-kit and grocery e-commerce'],['System','Dynamics 365'],['Area','Warehouse operations'],['Role','Warehouse planning analyst']],
+lead:'I built slotting and demand-planning tools for urban micro-fulfilment stores and a local fulfilment centre, so every new SKU went into the ERP with a pick location and replenishment trigger sized to its projected order volume.',
+flows:[{name:'Per SKU',steps:['Projected order volume','Pick location','Replenishment trigger','Faster, fuller picks']}],
+challenge:'In same-day and next-day grocery fulfilment, where an item sits determines how fast orders are picked, and how its pick face is replenished determines whether it is there when needed. New products arrived constantly. Slotting them by habit led to long pick paths, congested aisles and empty pick faces at peak times, and the operation lacked shared measures to see what that was costing.',
+approach:['Analysed operational flows to build tools for strategic slotting and demand planning across the micro-fulfilment stores and the fulfilment centre.','Slotted new SKUs in the ERP, setting pick locations and replenishment triggers from projected order volumes.','Worked with material planners and on-site inventory control to optimize inventory locations across the distribution centres.','Partnered with operations managers and directors to redesign warehouse processes, defined KPIs for cost analysis, and launched continuous improvement projects.'],
+role:'Analyst for warehouse planning and inventory, owning slotting and replenishment set-up in the ERP and working with operations leadership on process improvement.',
+impact:['Placed new products by expected demand rather than habit, shortening pick paths for fast movers.','Reduced the risk of empty pick faces by tying replenishment triggers to projected order volumes.','Gave operations leadership KPIs to measure warehouse cost and target improvement work.'],
+caps:'Dynamics 365 (warehouse management) · Slotting · Replenishment planning · Demand planning · KPI design · Continuous improvement'},
+{id:'aps',label:'LIGHTING MANUFACTURER · APS',title:'Bringing finite-capacity scheduling to the ERP',
+card:'Helped select and integrate an APS with Epicor in two phases, so planners had capacity-aware schedules from phase one.',
+tags:['PlanetTogether','Epicor','DMT','Phased integration'],
+facts:[['Company','Mid-size lighting manufacturer'],['Systems','PlanetTogether APS, Epicor ERP'],['Area','Production scheduling'],['Role','Planner, ERP lead on the team']],
+lead:'I helped select and integrate a third-party advanced planning and scheduling (APS) system with the ERP, using a phased rollout that put capacity-aware schedules in planners’ hands early while full integration was built.',
+flows:[{name:'Phase 1',steps:['APS schedule','Schedule file','DMT load','Epicor updated']},{name:'Phase 2',steps:['APS schedule','Direct integration','Epicor updated']}],
+challenge:'ERP MRP plans against fixed lead times and assumes unlimited capacity. In a high-mix, make-to-order environment, that produced schedules the shop floor could not execute: overloaded work centres in some weeks, idle capacity in others, and promise dates that did not reflect what the plant could actually build. The business needed scheduling that respected real capacity without replacing its ERP.',
+approach:['Evaluated APS options against the business’s planning needs and took part in selecting PlanetTogether to run alongside the ERP.','Acted as the bridge between the APS vendor team and the internal planning and IT teams, keeping master data, routings and orders consistent across both systems, including outsourced painting operations.','Contributed business requirements to the project scope and to the design of the data exchange.','Phase 1: the APS generated schedule files automatically, and the ERP picked them up and updated its data through the Data Management Tool (DMT).','Phase 2: moved to direct integration between the APS and the ERP, replacing the file-based exchange.'],
+role:'Supply chain planner and ERP subject-matter expert on the implementation team, responsible for business requirements, data alignment between the systems, and planner readiness.',
+impact:['Gave the business capacity-aware schedules without replacing its ERP.','De-risked the rollout: planners realized value from phase 1 rather than waiting for the full integration.','Kept data flowing automatically between the two systems in both phases.'],
+caps:'PlanetTogether APS · Epicor · System selection · Phased integration · Vendor coordination'},
+{id:'procurement-analytics',label:'LIGHTING MANUFACTURER · PROCUREMENT',title:'Procurement analytics and a forecast-driven purchasing budget',
+card:'Built spend, supplier and shortage reporting, and set the purchasing budget from an ARIMA and AI demand forecast.',
+tags:['Power BI','ARIMA','Spend analytics','S&OP'],
+facts:[['Company','Mid-size lighting manufacturer'],['Tools','Power BI, ARIMA and AI forecasting'],['Area','Procurement and S&OP'],['Role','Procurement analyst']],
+lead:'I built the procurement analytics layer, from spend and supplier performance to shortages, and replaced a static purchasing budget with one derived from a statistical and AI demand forecast and tracked against actual spend.',
+flows:[{name:'Reporting',steps:['ERP data','Power BI','Spend, scorecard, shortages']},{name:'Budget',steps:['ARIMA + AI forecast','Purchasing budget','Budget vs actual']}],
+challenge:'Procurement decisions relied on ERP exports and spreadsheets. Leadership lacked a consistent view of where money was spent, which suppliers were performing, and which shortages threatened production. The purchasing budget was set without a link to expected demand, so variances were explained after the fact rather than anticipated.',
+approach:['Built a suite of Power BI reports on ERP data: supplier spend, supplier scorecard, cost analysis, S&OP analysis, supplier performance views and a shortage report.','Developed a demand forecast using statistical time-series models (ARIMA) combined with AI methods, and converted it into a forward procurement budget.','Tracked budget against actual spend in Power BI, so deviations surfaced while they could still be acted on.','Gave buyers, planners and managers the same numbers for supplier reviews and S&OP discussions.'],
+role:'Procurement analyst. I designed the reports and the forecasting approach, built the models and dashboards, and supported the teams that used them.',
+impact:['Created a single source of truth for spend, supplier performance and shortages.','Moved supplier conversations from anecdote to scorecard evidence.','Linked the purchasing budget to expected demand and made variance visible during the year rather than at year end.'],
+caps:'Power BI · ARIMA and AI forecasting · Spend analytics · Supplier performance management · S&OP support'}
+];
+const MORE=[
+{label:'MEAL-KIT E-COMMERCE · INTEGRATION',title:'Connecting product data and distribution automation to the ERP',text:'Two integrations that tied Dynamics 365 to the rest of the value chain.',pts:['Product data from the content system and Akeneo PIM created SKUs and bills of materials in D365, replacing manual set-up.','D365 connected to a semi-automated pick-pack-ship process for higher order volumes.','Warehouse and outbound reporting in Power BI and Looker, with user training.']},
+{label:'LIGHTING MANUFACTURER · PROCUREMENT',title:'Digitalizing procurement on the ERP',text:'Moved buyers from spreadsheets to system-driven purchasing.',pts:['Configured and troubleshot PO and change-PO suggestions in Epicor.','Set MRP parameters and modifiers so suggestions matched real lead times and order quantities.','Wrote onboarding and training material for the procurement team.']},
+{label:'CLOUD ERP PRODUCT · MANUFACTURING',title:'Connecting project materials to manufacturing',text:'Specified how project materials connect to the manufacturing suite.',pts:['Production orders created directly from project demand.','New item plans created with validation, so project items enter planning with complete data.','Project demand planned in MRP alongside all other demand.']},
+{label:'MANUFACTURER, INDIA · LEAN',title:'Operational excellence in manufacturing',text:'Two years in production management before ERP and analytics.',pts:['Value stream mapping, lean improvements, DMAIC projects and 5S audits.','Master production schedule, detailed schedules and inventory policies.','KPI dashboards for management, and SAP rollout across the warehouses.']}
+];
+const $=s=>document.querySelector(s);
+$('#cs-grid').innerHTML=CS.map(c=>`<a class="cs" href="#${c.id}"><span class="lab">${esc(c.label)}</span><h3>${esc(c.title)}</h3><p>${esc(c.card)}</p><div class="kv"><span>Role</span><b>${esc(c.facts[3][1])}</b></div><div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="go">Read the case study →</span></a>`).join('');
+$('#more-grid').innerHTML=MORE.map(m=>`<details class="more"><summary><span class="lab">${esc(m.label)}</span><span class="mt">${esc(m.title)}</span><span class="mx">${esc(m.text)}</span></summary><ul>${m.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`).join('');
+const flow=f=>`<div class="flow"><span class="fn">${esc(f.name)}</span><div class="steps">${f.steps.map((s,i)=>`<span class="st${i==f.steps.length-1?' last':''}">${esc(s)}</span>`).join('<span class="ar" aria-hidden="true">→</span>')}</div></div>`;
+function page(i){const c=CS[i],p=CS[(i+CS.length-1)%CS.length],n=CS[(i+1)%CS.length];
+return `<div class="band"><div class="wrap"><a class="back" href="#case-studies">← All case studies</a><span class="lab amber">${esc(c.label)}</span><h1>${esc(c.title)}</h1><p class="lead">${esc(c.lead)}</p><div class="facts">${c.facts.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}</div></div></div>
+<div class="wrap body"><div class="diagram">${c.flows.map(flow).join('')}${c.note?`<p class="dn">${esc(c.note)}</p>`:''}</div>
+<h2>Business challenge</h2><p>${esc(c.challenge)}</p><h2>Approach</h2><ul>${c.approach.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+<h2>My role</h2><p>${esc(c.role)}</p><h2>Impact</h2><ul class="imp">${c.impact.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+<h2>Capabilities</h2><p class="caps">${esc(c.caps)}</p>
+<nav class="pn"><a href="#${p.id}"><span>Previous</span>${esc(p.title)}</a><a href="#${n.id}" class="nx"><span>Next</span>${esc(n.title)}</a></nav></div>`}
+function route(){const h=location.hash.slice(1),i=CS.findIndex(c=>c.id==h);
+if(i>=0){$('#home').hidden=true;$('#case').hidden=false;$('#case').innerHTML=page(i);document.title=CS[i].title+' · Arshdeep Singh';window.scrollTo(0,0)}
+else{const was=$('#home').hidden;$('#home').hidden=false;$('#case').hidden=true;document.title='Arshdeep Singh — Operations research for supply chains';if(was&&h){const t=document.getElementById(h);t&&t.scrollIntoView()}}}
+window.addEventListener('hashchange',route);route();
+}
+
+</script>
 </body>
 </html>
