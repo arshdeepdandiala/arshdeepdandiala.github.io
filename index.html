@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arshdeep Singh — Operations research for supply chains</title>
-<meta name="description" content="Arshdeep Singh, Ottawa. I turn supply chain decisions into models — forecasting, inventory and MILP optimization — and get them running in real planning systems.">
+<meta name="description" content="Arshdeep Singh, Ottawa. I turn supply chain decisions into models — forecasting, inventory, MILP and scheduling optimization — and get them running in real planning systems.">
 <meta property="og:title" content="Arshdeep Singh — Operations research for supply chains">
-<meta property="og:description" content="Forecasting, inventory and MILP optimization projects with real results.">
+<meta property="og:description" content="Forecasting, inventory, MILP and C++ optimization projects with real results.">
 <meta property="og:url" content="https://arshdeepsingh.ca/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://arshdeepsingh.ca/og-image.png">
@@ -159,6 +159,25 @@ html{scroll-padding-top:16px}
 <a href="https://github.com/arshdeepdandiala" style="font-size: 16px; font-weight: 600; text-decoration: none">All repositories →</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px">
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; margin-top: 12px">
+<h3 style="margin: 0; font-size: 26px; font-weight: 700">One planning chain</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #475569">Five connected projects on public Walmart M5 data: each step's output feeds the next, and each is compared with the rule a planner uses today.</p>
+</div>
+<article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px; grid-column: 1 / -1">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">STREAMLIT · END-TO-END PLANNING</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Supply chain decision app</h3>
+<div style="display: flex; gap: 12px">
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">~25 s</span><span style="font-size: 13px; line-height: 1.4; color: #475569">whole weekly cycle,<br>re-solved live</span></div>
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">4 of 4</span><span style="font-size: 13px; line-height: 1.4; color: #475569">planning steps beat<br>today's rule</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #334155">
+<p style="margin: 0"><b style="color: #0E1726">Problem</b> — a planner's weekly cycle (forecast, stock targets, supplier contracts, production plan) runs in tools that don't talk to each other, so a changed assumption is never traced through to cost and service.</p>
+<p style="margin: 0"><b style="color: #0E1726">Approach</b> — a Streamlit app that chains the four projects below on the same 30 Walmart food items through validated hand-off tables, with live re-solves and what-if scenarios: a higher service target, a promotion, a supplier outage, a busier plant.</p>
+<p style="margin: 0"><b style="color: #0E1726">Result</b> — every step beats today's rule on the same data, and the app shows where each edge shrinks: losing the largest supplier cuts the sourcing edge from $7.8K to $5.5K a quarter.</p>
+</div>
+<span style="font-size: 13px; color: #475569">Streamlit · Pyomo · HiGHS · validated data contracts · 41 tests · CI</span>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://supply-chain-decision-app-imjx6uvyz7mwkwbltap2mj.streamlit.app" style="font-size: 15px; font-weight: 600; text-decoration: none">Try the live app →</a><a href="https://github.com/arshdeepdandiala/supply-chain-decision-app" style="font-size: 15px; font-weight: 600; text-decoration: none">View code →</a></div>
+</article>
 <article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">FORECASTING · INVENTORY</span>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Demand forecasting engine</h3>
@@ -172,7 +191,7 @@ html{scroll-padding-top:16px}
 <p style="margin: 0"><b style="color: #0E1726">Result</b> — half the total cost (holding plus lost sales) of a weeks-of-supply rule at a higher fill rate, and still the cheapest policy however much demand the stock-outs hid.</p>
 </div>
 <span style="font-size: 13px; color: #475569">LightGBM · exponential smoothing (from scratch) · AutoETS · TSB · Python · 73 tests</span>
-<a href="https://github.com/arshdeepdandiala/demand-forecast-replenishment" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none">View code →</a>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://github.com/arshdeepdandiala/demand-forecast-replenishment" style="font-size: 15px; font-weight: 600; text-decoration: none">View code →</a></div>
 </article>
 <article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">INVENTORY · MULTI-ECHELON</span>
@@ -183,13 +202,12 @@ html{scroll-padding-top:16px}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #334155">
 <p style="margin: 0"><b style="color: #0E1726">Problem</b> — how much stock should a DC and four stores hold to hit a fill target, and where should it sit? A days-of-cover rule puts a buffer everywhere.</p>
-<p style="margin: 0"><b style="color: #0E1726">Approach</b> — a tested library that reads demand quantiles from my forecasting engine, sets (R, S) levels, places safety stock with a guaranteed-service model and tunes it by simulation.</p>
+<p style="margin: 0"><b style="color: #0E1726">Approach</b> — a tested library that reads demand quantiles from my forecasting engine, sets (R, S) levels, places safety stock with a guaranteed-service model and tunes it by simulation in an optional C++20 core, 28× faster than NumPy on 4 threads.</p>
 <p style="margin: 0"><b style="color: #0E1726">Result</b> — on a held-out year of Walmart data, 38% less inventory and 19% lower holding cost than days-of-cover, while serving customers better.</p>
 </div>
-<span style="font-size: 13px; color: #475569">Guaranteed-service MEIO · (R, S) policies · simulation-optimization · NumPy · SciPy · CI</span>
-<a href="https://github.com/arshdeepdandiala/inventory-optimization" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none">View code →</a>
+<span style="font-size: 13px; color: #475569">Guaranteed-service MEIO · (R, S) policies · simulation-optimization · NumPy · SciPy · C++20 core (pybind11) · 76 tests · CI</span>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://github.com/arshdeepdandiala/inventory-optimization" style="font-size: 15px; font-weight: 600; text-decoration: none">View code →</a></div>
 </article>
-
 <article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">STOCHASTIC MILP · PROCUREMENT</span>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Risk-aware supplier contracts</h3>
@@ -199,26 +217,90 @@ html{scroll-padding-top:16px}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #334155">
 <p style="margin: 0"><b style="color: #0E1726">Problem</b> — sign quarterly supplier contracts for 30 Walmart food items when demand is uncertain and suppliers sometimes fail to deliver.</p>
-<p style="margin: 0"><b style="color: #0E1726">Approach</b> — a two-stage stochastic MILP with CVaR, using demand scenarios from my forecasting engine and lead-time cost from my inventory library, scored on 10,000 out-of-sample quarters.</p>
+<p style="margin: 0"><b style="color: #0E1726">Approach</b> — a two-stage stochastic MILP with CVaR, using demand scenarios from my forecasting engine and lead-time cost from my inventory library, scored on 10,000 out-of-sample quarters. A Benders decomposition solves 1,600 scenarios 42× faster than the full MILP.</p>
 <p style="margin: 0"><b style="color: #0E1726">Result</b> — more profit than a rule-following buyer at a higher fill rate. It also showed that “always dual-source” makes bad quarters worse, while managing tail risk with CVaR makes them better.</p>
 </div>
-<span style="font-size: 13px; color: #475569">Pyomo · HiGHS · two-stage stochastic programming · CVaR · sample average approximation · 60 tests · CI</span>
-<a href="https://github.com/arshdeepdandiala/supplier-allocation-milp" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none">View code →</a>
+<span style="font-size: 13px; color: #475569">Pyomo · HiGHS · two-stage stochastic programming · CVaR · sample average approximation · Benders decomposition · 77 tests · CI</span>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://github.com/arshdeepdandiala/supplier-allocation-milp" style="font-size: 15px; font-weight: 600; text-decoration: none">View code →</a></div>
 </article>
 <article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">MILP · PRODUCTION PLANNING</span>
-<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Capacitated lot sizing</h3>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">MIP · PRODUCTION PLANNING</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Multi-level production planner</h3>
 <div style="display: flex; gap: 12px">
-<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">−13%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">annual cost<br>$254K → $220K</span></div>
-<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">−35%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">near-term<br>schedule changes</span></div>
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">−29%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">cost vs MRP<br>$738K → $522K</span></div>
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">99.9%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">orders on time<br>up from 98.1%</span></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #334155">
-<p style="margin: 0"><b style="color: #0E1726">Problem</b> — ERP planners size lots item by item, then fix overloaded weeks by hand and book overtime.</p>
-<p style="margin: 0"><b style="color: #0E1726">Approach</b> — a lot-sizing MILP for a 10-product bottleneck line with setups, overtime and backlog, reformulated so the solver proves optimality in seconds, then re-planned weekly for a simulated year.</p>
-<p style="margin: 0"><b style="color: #0E1726">Result</b> — lower cost than the planner’s plan at the same 100% on-time delivery, with savings of 8–22% across 9 scenarios.</p>
+<p style="margin: 0"><b style="color: #0E1726">Problem</b> — an ERP plans one level at a time (bulk recipes, then packed SKUs), then planners fix overloaded weeks by hand and book overtime.</p>
+<p style="margin: 0"><b style="color: #0E1726">Approach</b> — a multi-level lot-sizing MIP for 2 mixing tanks and 2 packing lines, solved with relax-and-fix and fix-and-optimize and re-planned weekly for 51 weeks on real sales. A C++20 tabu search gets within 1.2% of the best plan in 10 seconds.</p>
+<p style="margin: 0"><b style="color: #0E1726">Result</b> — 29% cheaper than MRP with capacity repair (about $216K a year) with more orders on time, and 16–71% cheaper in every sensitivity scenario.</p>
 </div>
-<span style="font-size: 13px; color: #475569">Pyomo · HiGHS · facility-location reformulation · rolling-horizon simulation · CI</span>
-<a href="https://github.com/arshdeepdandiala/capacitated-lot-sizing" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none">View code →</a>
+<span style="font-size: 13px; color: #475569">Pyomo · HiGHS · facility-location reformulation · relax-and-fix · C++20 tabu search and simulated annealing · CI</span>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://github.com/arshdeepdandiala/capacitated-lot-sizing" style="font-size: 15px; font-weight: 600; text-decoration: none">View code →</a></div>
+</article>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; margin-top: 12px">
+<h3 style="margin: 0; font-size: 26px; font-weight: 700">Algorithms in C++</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #475569">Heuristics, decomposition and exact methods written from scratch in C++20, benchmarked against industry solvers and the best published results.</p>
+</div>
+<article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">C++20 · VEHICLE ROUTING</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Vehicle routing with time windows</h3>
+<div style="display: flex; gap: 12px">
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">409.8</span><span style="font-size: 13px; line-height: 1.4; color: #475569">trucks in 30 s<br>OR-Tools 436, best known 405</span></div>
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">20 of 56</span><span style="font-size: 13px; line-height: 1.4; color: #475569">instances proven optimal<br>by my branch-and-price</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #334155">
+<p style="margin: 0"><b style="color: #0E1726">Problem</b> — route trucks to about 100 stores a day, each with a delivery window, using as few trucks and then as few kilometres as possible.</p>
+<p style="margin: 0"><b style="color: #0E1726">Approach</b> — adaptive large neighbourhood search with O(1) time-window move checks on all 56 Solomon instances, plus a branch-and-price (ng-route labelling, subset-row cuts) to prove how far from optimal it is.</p>
+<p style="margin: 0"><b style="color: #0E1726">Result</b> — fewer trucks than OR-Tools in the same time, about $83K a year less than a construction heuristic, and on the proven optima 87 of 93 runs reach the optimum (worst 0.27% above).</p>
+</div>
+<span style="font-size: 13px; color: #475569">C++20 · ALNS · branch-and-price · HiGHS · OR-Tools · CMake · 87 GoogleTest tests · CI</span>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://github.com/arshdeepdandiala/vehicle-routing-alns" style="font-size: 15px; font-weight: 600; text-decoration: none">View code →</a></div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">C++20 · NETWORK DESIGN</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Canadian distribution network</h3>
+<div style="display: flex; gap: 12px">
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">−9.4%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">cost a year<br>$167.7M → $151.9M</span></div>
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">66×</span><span style="font-size: 13px; line-height: 1.4; color: #475569">faster than the full<br>MILP (Benders)</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #334155">
+<p style="margin: 0"><b style="color: #0E1726">Problem</b> — which DCs should a national distributor run when demand five years out is uncertain, region by region?</p>
+<p style="margin: 0"><b style="color: #0E1726">Approach</b> — two-stage stochastic facility location for 329 cities and 24 candidate sites, solved by Benders decomposition written from scratch on the HiGHS C++ API with multithreaded scenario workers.</p>
+<p style="margin: 0"><b style="color: #0E1726">Result</b> — re-planning to 10 DCs saves $15.8M a year on 1,000 unseen scenarios and cuts the bad-year cost from $220M to $161M. Benders solves 1,000 scenarios in about 2 minutes.</p>
+</div>
+<span style="font-size: 13px; color: #475569">C++20 · Benders decomposition · HiGHS · std::jthread · 27 GoogleTest tests · sanitizers · CI</span>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://github.com/arshdeepdandiala/canada-network-design" style="font-size: 15px; font-weight: 600; text-decoration: none">View code →</a></div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">C++20 · SCHEDULING</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Flexible job-shop scheduler</h3>
+<div style="display: flex; gap: 12px">
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">−16%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">makespan vs best<br>dispatching rule</span></div>
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">0.6%</span><span style="font-size: 13px; line-height: 1.4; color: #475569">above best known<br>CP-SAT 1.8%</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #334155">
+<p style="margin: 0"><b style="color: #0E1726">Problem</b> — a machine shop must choose a machine and a sequence for every operation so the last order ships as early as possible: the finite-capacity step an APS runs after MRP.</p>
+<p style="margin: 0"><b style="color: #0E1726">Approach</b> — tabu search with exact O(1) move evaluation, raced against OR-Tools CP-SAT on 28 public benchmarks with the same 4 cores and 60 seconds, every schedule checked by an independent validator.</p>
+<p style="margin: 0"><b style="color: #0E1726">Result</b> — half CP-SAT's gap to the best-known schedules. CP-SAT still wins on the least flexible shops and alone proves optimality, and a tabu warm start rescues it where it stalls.</p>
+</div>
+<span style="font-size: 13px; color: #475569">C++20 · tabu search · OR-Tools CP-SAT · GoogleTest · Google Benchmark · sanitizers · CI</span>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://github.com/arshdeepdandiala/flexible-job-shop" style="font-size: 15px; font-weight: 600; text-decoration: none">View code →</a></div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E">C++20 · WORKFORCE SCHEDULING</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600">Staff rostering under labour rules</h3>
+<div style="display: flex; gap: 12px">
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">1 vs 40</span><span style="font-size: 13px; line-height: 1.4; color: #475569">unfilled shifts of 660<br>vs the supervisor's rule</span></div>
+<div style="flex: 1 1 0; background: #F7F7F4; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">23 of 24</span><span style="font-size: 13px; line-height: 1.4; color: #475569">benchmarks with a legal<br>roster (CP-SAT 19)</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #334155">
+<p style="margin: 0"><b style="color: #0E1726">Problem</b> — build four-week rosters for a 40-person fulfilment centre that keep every Ontario labour rule, fill the required shifts and share nights and weekends fairly.</p>
+<p style="margin: 0"><b style="color: #0E1726">Approach</b> — tabu search in C++20 against OR-Tools CP-SAT on the 24 Curtois and Qu benchmarks (same 4 cores, 120 seconds), plus a synthetic fulfilment centre to price each labour rule.</p>
+<p style="margin: 0"><b style="color: #0E1726">Result</b> — better than CP-SAT on 18 instances and worse on 2, and about $10,300 less overtime per roster than the greedy rule. Still open: a 7.7% mean gap to optimal on the small instances.</p>
+</div>
+<span style="font-size: 13px; color: #475569">C++20 · tabu search · OR-Tools CP-SAT · Python roster checker · 39 GoogleTest tests · CI</span>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://github.com/arshdeepdandiala/shift-scheduling-cpsat" style="font-size: 15px; font-weight: 600; text-decoration: none">View code →</a></div>
 </article>
 
 </div>
@@ -253,8 +335,9 @@ html{scroll-padding-top:16px}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">FORECASTING</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">LightGBM (global model) · Exponential smoothing, SES to Holt-Winters, built from scratch · AutoETS · TSB for intermittent demand · Seasonal naive and moving-average baselines · Quantile forecasts · Rolling-origin backtesting · WAPE, pinball loss, forecast value added</p></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">INVENTORY &amp; OPTIMIZATION</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">MILP: quantity discounts, big-M and facility-location formulations · Two-stage stochastic programming · CVaR risk measures · Sample average approximation · Supplier contracts and lot sizing · Multi-echelon safety stock (guaranteed-service) · (R, S) policies · Simulation-optimization · Rolling-horizon re-planning · Sensitivity analysis · Safety stock from forecast error · Service-level optimization (convex, KKT) · Hidden stock-out detection · Inventory simulation · Heuristics and metaheuristics</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">ALGORITHMS &amp; C++</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">Benders decomposition · Branch-and-price and column generation · ALNS · Tabu search · Simulated annealing · Constraint programming (CP-SAT) · Vehicle routing · Job-shop scheduling · Staff rostering · Facility location · C++20, CMake, GoogleTest, Google Benchmark, sanitizers, std::jthread, pybind11</p></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">SUPPLY CHAIN</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">Strategic sourcing · Procure-to-pay · MRP · Master scheduling · Demand and supply planning · Requirements, UAT and training</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">TOOLS &amp; SYSTEMS</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">Python: Pyomo, HiGHS, pandas, NumPy, SciPy, statsforecast, LightGBM · pytest and GitHub Actions CI · SQL · Power BI · Acumatica · Epicor Kinetic · Dynamics 365 F&amp;O</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #92400E">TOOLS &amp; SYSTEMS</span><p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">Python: Pyomo, HiGHS, Google OR-Tools, pandas, NumPy, SciPy, statsforecast, LightGBM, Streamlit · C++20 · pytest and GitHub Actions CI · SQL · Power BI · Acumatica · Epicor Kinetic · Dynamics 365 F&amp;O</p></div>
 </div>
 <p style="margin: 0; font-size: 15px; color: #475569">ISCEA Certified Forecaster &amp; Demand Planner · Acumatica Business Consultant · Salesforce Administrator</p>
 </section>
